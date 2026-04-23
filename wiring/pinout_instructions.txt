@@ -1,0 +1,9 @@
+The PWR_PIN
+
+In the GitHub file epdconfig.py, there is an additional definition: PWR_PIN = 18.
+
+This corresponds to Physical Pin 12.
+
+While most users connect the Red wire to a constant 3.3V (Pin 1), the library is designed to optionally toggle power via GPIO 18 to achieve true zero-power consumption during deep sleep.
+
+Recommendation: If you want the most stable setup, stick to Pin 1 (3.3V) for the Red wire. If you are optimizing for extreme battery life, you can connect the Red wire to Pin 12 (GPIO 18), as the module_init() function in the code explicitly sets this pin to HIGH to wake the display.
